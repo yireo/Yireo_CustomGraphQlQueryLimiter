@@ -128,4 +128,55 @@ class GraphQlOutputTest extends GraphQlTestCase
         $queryData = $this->getGraphQlQueryData('query { __schema { types { kind }} }');
         $this->assertGraphQlDataHasData('__schema.types', $queryData);
     }
+
+    /**
+     * @return void
+     * @magentoAppArea graphql
+     * @magentoConfigFixture graphql_query_limiter/settings/query_depth 0
+     * @magentoConfigFixture graphql_query_limiter/settings/query_complexity 2000
+     */
+    public function testIfQueryIsAllowedWhenQueryComplexityIsRaisedAboveMagentoDefault()
+    {
+        $queryData = $this->getGraphQlQueryData($this->getWideQuery(1200));
+        $this->assertArrayNotHasKey('errors', $queryData, json_encode($queryData));
+        $this->assertGraphQlDataHasData('__typename', $queryData);
+    }
+
+    /**
+     * @return void
+     * @magentoAppArea graphql
+     * @magentoConfigFixture graphql_query_limiter/settings/query_depth 0
+     * @magentoConfigFixture graphql_query_limiter/settings/query_complexity 0
+     */
+    public function testIfMagentoDefaultIsUsedWhenQueryComplexityIsZero()
+    {
+        $queryData = $this->getGraphQlQueryData($this->getWideQuery(1200));
+        $this->assertArrayHasKey('errors', $queryData, json_encode($queryData));
+        $this->assertMatchesRegularExpression(
+            '/^Max query complexity should be (300|1000) but got 1200/',
+            $queryData['errors'][0]['message']
+        );
+    }
+
+    /**
+     * @return void
+     * @magentoAppArea graphql
+     * @magentoConfigFixture graphql_query_limiter/settings/query_depth 1000
+     * @magentoConfigFixture graphql_query_limiter/settings/query_complexity 1000
+     */
+    public function testIfQueryIsAllowedWhenQueryDepthIsRaisedAboveMagentoDefault()
+    {
+        $graphQlQueryFile = file_get_contents(__DIR__ . '/fixtures/very_deep_query.graphql');
+        $queryData = $this->getGraphQlQueryData($graphQlQueryFile);
+        foreach ($queryData['errors'] ?? [] as $error) {
+            $this->assertStringNotContainsString('Max query depth', $error['message']);
+        }
+
+        $this->assertArrayHasKey('categoryList', $queryData['data'] ?? [], json_encode($queryData));
+    }
+
+    private function getWideQuery(int $fieldCount): string
+    {
+        return '{ ' . str_repeat('__typename ', $fieldCount) . '}';
+    }
 }
