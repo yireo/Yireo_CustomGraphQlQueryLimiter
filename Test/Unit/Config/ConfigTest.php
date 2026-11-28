@@ -37,7 +37,10 @@ class ConfigTest extends TestCase
             'mixed' => ['25abc', null],
             'string' => ['25', 25],
             'padded' => [' 25 ', 25],
+            'padded with tabs and newlines' => ["\t25\n", 25],
+            'large' => ['100000', 100000],
             'int' => [42, 42],
+            'zero int' => [0, null],
         ];
     }
 
