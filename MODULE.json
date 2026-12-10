@@ -4,7 +4,8 @@
     "sequence": [
         "Magento_Backend",
         "Magento_Config",
-        "Magento_GraphQl"
+        "Magento_GraphQl",
+        "Magento_Store"
     ],
     "phpcs_severity": "6",
     "phpstan_level": "5",
