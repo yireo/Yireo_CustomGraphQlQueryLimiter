@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.8] - 10 December 2026
+### Fixed
+- Raising the Query Complexity in the Admin Panel had no effect outside developer mode, because Magento's own field count pre-check (1000 in 2.4.9, 300 in older versions) still applied; the pre-check now uses the configured value and falls back to Magento's default when nothing is configured
+
 ## [0.0.7] - 25 November 2026
 ### Fixed
 - Empty, zero or invalid Query Depth / Query Complexity values no longer switch off GraphQL limits; Magento its own defaults stay active and the Admin Panel now rejects invalid input
