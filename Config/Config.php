@@ -3,6 +3,7 @@
 namespace Yireo\CustomGraphQlQueryLimiter\Config;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
+use Magento\Store\Model\ScopeInterface;
 
 class Config
 {
@@ -23,7 +24,7 @@ class Config
 
     private function getPositiveInteger(string $path): ?int
     {
-        $value = $this->scopeConfig->getValue($path);
+        $value = $this->scopeConfig->getValue($path, ScopeInterface::SCOPE_STORE);
         if (is_int($value)) {
             return $value > 0 ? $value : null;
         }

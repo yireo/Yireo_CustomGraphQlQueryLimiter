@@ -20,7 +20,9 @@ class ConfigTest extends AbstractTestCase
 
     /**
      * @magentoConfigFixture graphql_query_limiter/settings/query_depth 7
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_depth 7
      * @magentoConfigFixture graphql_query_limiter/settings/query_complexity 70
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_complexity 70
      */
     public function testIfConfiguredValuesAreUsed()
     {

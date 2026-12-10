@@ -3,6 +3,7 @@
 namespace Yireo\CustomGraphQlQueryLimiter\Test\Integration;
 
 use Magento\Framework\App\Config\MutableScopeConfigInterface;
+use Magento\Store\Model\ScopeInterface;
 use Magento\TestFramework\Helper\Bootstrap;
 use Yireo\IntegrationTestHelper\Test\Integration\GraphQlTestCase;
 
@@ -22,7 +23,9 @@ class GraphQlOutputTest extends GraphQlTestCase
      * @return void
      * @magentoAppArea graphql
      * @magentoConfigFixture graphql_query_limiter/settings/query_depth 0
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_depth 0
      * @magentoConfigFixture graphql_query_limiter/settings/query_complexity 1000
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_complexity 1000
      */
     public function testIfQueryWorksAsUsualWhenQueryDepthIsEmpty()
     {
@@ -34,7 +37,9 @@ class GraphQlOutputTest extends GraphQlTestCase
      * @return void
      * @magentoAppArea graphql
      * @magentoConfigFixture graphql_query_limiter/settings/query_depth 1000
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_depth 1000
      * @magentoConfigFixture graphql_query_limiter/settings/query_complexity 10
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_complexity 10
      */
     public function testIfQueryIsDeniedWhenQueryComplexityIsTooMuch()
     {
@@ -51,7 +56,9 @@ class GraphQlOutputTest extends GraphQlTestCase
      * @magentoAppArea graphql
      * @magentoDataFixture Magento/CatalogSearch/_files/full_reindex.php
      * @magentoConfigFixture graphql_query_limiter/settings/query_depth 1000
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_depth 1000
      * @magentoConfigFixture graphql_query_limiter/settings/query_complexity 100
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_complexity 100
      */
     public function testIfQueryIsAllowedWhenQueryComplexityIsAllowed()
     {
@@ -67,7 +74,9 @@ class GraphQlOutputTest extends GraphQlTestCase
      * @return void
      * @magentoAppArea graphql
      * @magentoConfigFixture graphql_query_limiter/settings/query_depth 3
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_depth 3
      * @magentoConfigFixture graphql_query_limiter/settings/query_complexity 1000
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_complexity 1000
      */
     public function testIfQueryIsDeniedWhenQueryDepthIsTooMuch()
     {
@@ -83,7 +92,9 @@ class GraphQlOutputTest extends GraphQlTestCase
      * @return void
      * @magentoAppArea graphql
      * @magentoConfigFixture graphql_query_limiter/settings/query_depth 0
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_depth 0
      * @magentoConfigFixture graphql_query_limiter/settings/query_complexity 0
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_complexity 0
      */
     public function testIfMagentoDefaultIsUsedWhenQueryDepthIsZero()
     {
@@ -102,8 +113,9 @@ class GraphQlOutputTest extends GraphQlTestCase
         $paths = ['graphql_query_limiter/settings/query_depth', 'graphql_query_limiter/settings/query_complexity'];
         $originalValues = [];
         foreach ($paths as $path) {
-            $originalValues[$path] = $scopeConfig->getValue($path);
+            $originalValues[$path] = $scopeConfig->getValue($path, ScopeInterface::SCOPE_STORE);
             $scopeConfig->setValue($path, '');
+            $scopeConfig->setValue($path, '', ScopeInterface::SCOPE_STORE);
         }
 
         try {
@@ -113,6 +125,7 @@ class GraphQlOutputTest extends GraphQlTestCase
         } finally {
             foreach ($originalValues as $path => $originalValue) {
                 $scopeConfig->setValue($path, $originalValue);
+                $scopeConfig->setValue($path, $originalValue, ScopeInterface::SCOPE_STORE);
             }
         }
     }
@@ -121,7 +134,9 @@ class GraphQlOutputTest extends GraphQlTestCase
      * @return void
      * @magentoAppArea graphql
      * @magentoConfigFixture graphql_query_limiter/settings/query_depth -1
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_depth -1
      * @magentoConfigFixture graphql_query_limiter/settings/query_complexity -1
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_complexity -1
      */
     public function testIfQueryWorksWhenValuesAreNegative()
     {
@@ -133,7 +148,9 @@ class GraphQlOutputTest extends GraphQlTestCase
      * @return void
      * @magentoAppArea graphql
      * @magentoConfigFixture graphql_query_limiter/settings/query_depth 0
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_depth 0
      * @magentoConfigFixture graphql_query_limiter/settings/query_complexity 2000
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_complexity 2000
      */
     public function testIfQueryIsAllowedWhenQueryComplexityIsRaisedAboveMagentoDefault()
     {
@@ -146,7 +163,9 @@ class GraphQlOutputTest extends GraphQlTestCase
      * @return void
      * @magentoAppArea graphql
      * @magentoConfigFixture graphql_query_limiter/settings/query_depth 0
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_depth 0
      * @magentoConfigFixture graphql_query_limiter/settings/query_complexity 0
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_complexity 0
      */
     public function testIfMagentoDefaultIsUsedWhenQueryComplexityIsZero()
     {
@@ -162,7 +181,9 @@ class GraphQlOutputTest extends GraphQlTestCase
      * @return void
      * @magentoAppArea graphql
      * @magentoConfigFixture graphql_query_limiter/settings/query_depth 1000
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_depth 1000
      * @magentoConfigFixture graphql_query_limiter/settings/query_complexity 1000
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_complexity 1000
      */
     public function testIfQueryIsAllowedWhenQueryDepthIsRaisedAboveMagentoDefault()
     {

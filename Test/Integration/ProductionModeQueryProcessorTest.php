@@ -16,7 +16,9 @@ class ProductionModeQueryProcessorTest extends AbstractTestCase
     /**
      * @magentoAppArea graphql
      * @magentoConfigFixture graphql_query_limiter/settings/query_depth 3
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_depth 3
      * @magentoConfigFixture graphql_query_limiter/settings/query_complexity 1000
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_complexity 1000
      */
     public function testIfQueryIsDeniedWhenQueryDepthIsTooMuch()
     {
@@ -27,7 +29,9 @@ class ProductionModeQueryProcessorTest extends AbstractTestCase
     /**
      * @magentoAppArea graphql
      * @magentoConfigFixture graphql_query_limiter/settings/query_depth 1000
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_depth 1000
      * @magentoConfigFixture graphql_query_limiter/settings/query_complexity 10
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_complexity 10
      */
     public function testIfQueryIsDeniedWhenQueryComplexityIsTooMuch()
     {
@@ -39,7 +43,9 @@ class ProductionModeQueryProcessorTest extends AbstractTestCase
     /**
      * @magentoAppArea graphql
      * @magentoConfigFixture graphql_query_limiter/settings/query_depth 0
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_depth 0
      * @magentoConfigFixture graphql_query_limiter/settings/query_complexity 2000
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_complexity 2000
      */
     public function testIfQueryIsAllowedWhenQueryComplexityIsRaisedAboveMagentoDefault()
     {
@@ -51,7 +57,9 @@ class ProductionModeQueryProcessorTest extends AbstractTestCase
     /**
      * @magentoAppArea graphql
      * @magentoConfigFixture graphql_query_limiter/settings/query_depth 0
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_depth 0
      * @magentoConfigFixture graphql_query_limiter/settings/query_complexity 0
+     * @magentoConfigFixture current_store graphql_query_limiter/settings/query_complexity 0
      */
     public function testIfMagentoDefaultIsUsedWhenQueryComplexityIsZero()
     {
